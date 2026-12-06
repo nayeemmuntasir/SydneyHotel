@@ -15,6 +15,10 @@ A C# console program from my Week 4 lab. It works out the bill for each Sydney H
 
 Room service adds 10% to the total.
 
+## Updates (Week 6 GitHub activity)
+- Customer name can no longer be left blank (new ReadName function).
+- The summary now shows the average spend per customer.
+
 ## How to run
 Open `SydneyHotel.sln` in Visual Studio 2022, set **SydneyHotel_Redesigned** as the startup project and press **F5**.
 
