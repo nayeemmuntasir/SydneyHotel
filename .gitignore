@@ -1,0 +1,9 @@
+# Visual Studio build output and personal settings
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# macOS system files
+.DS_Store
