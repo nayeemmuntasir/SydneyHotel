@@ -63,8 +63,7 @@ namespace SydneyHotel
 
             for (int i = 0; i < count; i++)
             {
-                Console.Write("Enter customer name: ");
-                string name = Console.ReadLine();
+                string name = ReadName("Enter customer name: ");
                 int nights = ReadNumber("Enter the number of nights (1-20): ", Reservation.MinNights, Reservation.MaxNights);
                 bool roomService = ReadYesNo("Do you want room service? (yes/no): ");
 
@@ -99,6 +98,22 @@ namespace SydneyHotel
             return number;
         }
 
+        // keeps asking until the user types a name that is not blank
+        static string ReadName(string message)
+        {
+            Console.Write(message);
+            string name = Console.ReadLine().Trim();
+
+            while (name == "")
+            {
+                Console.WriteLine("Name cannot be empty.");
+                Console.Write(message);
+                name = Console.ReadLine().Trim();
+            }
+
+            return name;
+        }
+
         static bool ReadYesNo(string message)
         {
             Console.Write(message);
@@ -130,6 +145,7 @@ namespace SydneyHotel
             Console.WriteLine($"The customer spending most is {highest.CustomerName} ${highest.TotalPrice:F2}");
             Console.WriteLine($"The customer spending least is {lowest.CustomerName} ${lowest.TotalPrice:F2}");
             Console.WriteLine($"Total income: ${reservations.Sum(x => x.TotalPrice):F2}");
+            Console.WriteLine($"Average spend per customer: ${reservations.Average(x => x.TotalPrice):F2}");
             Console.WriteLine(Line);
         }
     }
